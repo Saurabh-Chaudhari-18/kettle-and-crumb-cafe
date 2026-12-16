@@ -24,7 +24,7 @@ export default function Footer() {
           <Link href="/menu" className="block hover:text-cafe-crema">Menu &amp; order</Link>
           <Link href="/book" className="block hover:text-cafe-crema">Book a table</Link>
           <Link href="/qr" className="block hover:text-cafe-crema">Table QR codes (for staff)</Link>
-          <Link href="/credits" className="block hover:text-cafe-crema">Photo &amp; template credits</Link>
+          <Link href="/credits" className="block hover:text-cafe-crema">Credits</Link>
         </div>
       </div>
       <div className="border-t border-cafe-crema/10">
@@ -36,7 +36,6 @@ export default function Footer() {
             </a>
             .
           </p>
-          <p>Based on an MIT-licensed open-source restaurant template.</p>
         </div>
       </div>
     </footer>

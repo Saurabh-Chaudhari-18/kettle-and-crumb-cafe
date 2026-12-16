@@ -39,7 +39,7 @@ export const menuItems: MenuItem[] = [
   { id: 'pour-over', name: 'Single-origin Pour-over', description: 'Hand-brewed Chikmagalur beans, rotated every month.', price: 260, category: 'Hot coffee', diet: 'veg' },
 
   // Cold coffee
-  { id: 'cold-brew', name: 'Cold Brew', description: 'Steeped for 18 hours, served over ice. Smooth and naturally sweet.', price: 230, category: 'Cold coffee', diet: 'veg', photo: 'coldBrew', signature: true, tag: 'Summer favourite' },
+  { id: 'cold-brew', name: 'Cold Brew', description: 'Steeped for 18 hours, poured over ice with a splash of milk. Smooth and naturally sweet.', price: 230, category: 'Cold coffee', diet: 'veg', photo: 'coldBrew', signature: true, tag: 'Summer favourite' },
   { id: 'iced-latte', name: 'Iced Latte', description: 'Espresso over ice with cold milk. Add vanilla or hazelnut +₹30.', price: 230, category: 'Cold coffee', diet: 'veg' },
   { id: 'classic-frappe', name: 'Classic Frappé', description: 'Blended coffee, milk and ice, topped with cream.', price: 260, category: 'Cold coffee', diet: 'veg' },
   { id: 'affogato', name: 'Affogato', description: 'A scoop of vanilla gelato drowned in hot espresso.', price: 250, category: 'Cold coffee', diet: 'veg' },
@@ -51,7 +51,7 @@ export const menuItems: MenuItem[] = [
   { id: 'iced-tea', name: 'Lemon Iced Tea', description: 'Black tea, fresh lemon and mint, lightly sweetened.', price: 170, category: 'Tea & more', diet: 'veg' },
 
   // All-day breakfast
-  { id: 'avocado-toast', name: 'Avocado Toast', description: 'Sourdough, smashed avocado, cherry tomatoes, feta and chilli flakes.', price: 320, category: 'All-day breakfast', diet: 'veg', photo: 'avocadoToast', signature: true },
+  { id: 'avocado-toast', name: 'Avocado & Egg Toast', description: 'Sourdough, smashed avocado, a poached egg and chilli flakes.', price: 340, category: 'All-day breakfast', diet: 'egg', photo: 'avocadoToast', signature: true },
   { id: 'shakshuka', name: 'Shakshuka', description: 'Eggs poached in spiced tomato and pepper sauce, with toasted bread.', price: 340, category: 'All-day breakfast', diet: 'egg' },
   { id: 'eggs-benedict', name: 'Eggs Benedict', description: 'Poached eggs, hollandaise and sautéed spinach on an English muffin.', price: 360, category: 'All-day breakfast', diet: 'egg' },
   { id: 'pancakes', name: 'Buttermilk Pancakes', description: 'A fluffy stack with maple syrup, berries and whipped butter.', price: 290, category: 'All-day breakfast', diet: 'egg' },

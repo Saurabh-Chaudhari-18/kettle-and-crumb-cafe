@@ -1,3 +1,66 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn/ui tokens used by components in src/components/ui */
+    --background: 36 45% 94%;
+    --foreground: 20 31% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 31% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 31% 13%;
+    --primary: 20 31% 13%;
+    --primary-foreground: 36 45% 94%;
+    --secondary: 35 38% 85%;
+    --secondary-foreground: 20 31% 13%;
+    --muted: 35 38% 85%;
+    --muted-foreground: 20 15% 40%;
+    --accent: 30 52% 51%;
+    --accent-foreground: 20 31% 13%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 20% 82%;
+    --input: 30 20% 82%;
+    --ring: 30 52% 51%;
+    --radius: 0.75rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c5803e;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-cafe-espresso/15 bg-white px-4 py-3 text-base text-cafe-espresso placeholder:text-cafe-espresso/40 focus:border-cafe-caramel focus:outline-none focus:ring-2 focus:ring-cafe-caramel/30;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Printing table QR cards: hide everything except the cards. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

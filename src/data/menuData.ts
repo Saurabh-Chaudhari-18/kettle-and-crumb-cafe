@@ -1,110 +1,78 @@
-// Static menu data - replace with your menu (see TEMPLATE.md)
+// Demo café menu. Replace with a real café's items and prices.
+// diet: 'veg' (green mark), 'egg' (yellow mark), 'nonveg' (red mark), as on Indian menus.
+
+export type Diet = 'veg' | 'egg' | 'nonveg';
+
+export const CATEGORIES = [
+  'Hot coffee',
+  'Cold coffee',
+  'Tea & more',
+  'All-day breakfast',
+  'Sandwiches & bowls',
+  'Pizza & pasta',
+  'Desserts',
+] as const;
+
+export type Category = (typeof CATEGORIES)[number];
+
 export interface MenuItem {
-  id: number;
+  id: string;
   name: string;
   description: string;
-  price: string;
-  isvegetarian: boolean;
-  isspicy: boolean;
-  category: string;
-  menu_img?: string;
-  sold_out: boolean;
+  price: number;
+  category: Category;
+  diet: Diet;
+  /** Key into PHOTOS (src/data/photos.ts). */
+  photo?: string;
+  /** Shown on the home page as a signature pick. */
+  signature?: boolean;
+  tag?: string;
 }
 
 export const menuItems: MenuItem[] = [
-  // BIRYANI
-  { id: 1, name: 'Chicken Dum Biryani', description: 'Fragrant basmati rice slow-cooked with tender chicken in traditional dum style, layered with saffron, cardamom, and bay leaves. Garnished with crispy fried onions and fresh herbs. Served with cooling raita and spicy mirchi ka salan.', price: '11.99', isvegetarian: false, isspicy: true, category: 'Biryani', menu_img: '/Menu_Images/chicken-dum-biryani.jpg', sold_out: false },
-  { id: 2, name: 'Chicken 65 Biryani', description: 'Crispy, spicy Chicken 65 pieces layered with aromatic biryani rice infused with whole spices and saffron. The chicken is marinated in bold South Indian spices and deep-fried to perfection before being combined with fragrant rice.', price: '12.99', isvegetarian: false, isspicy: true, category: 'Biryani', menu_img: '/Menu_Images/chicken-65-biryani.jpeg', sold_out: false },
-  { id: 3, name: 'Mutton Biryani', description: 'Tender, slow-cooked mutton marinated overnight in yogurt and secret spices, layered with saffron-infused basmati rice and caramelized onions. Cooked on low heat for perfect dum-style biryani with melt-in-your-mouth meat.', price: '13.99', isvegetarian: false, isspicy: true, category: 'Biryani', menu_img: '/Menu_Images/mutton biryani.png', sold_out: false },
-  { id: 4, name: 'Paneer Biryani', description: 'Soft paneer cubes marinated in aromatic spices and pan-fried to golden perfection, then layered with fragrant basmati rice infused with saffron and whole spices. Enhanced with cashews, raisins, and fresh herbs.', price: '10.99', isvegetarian: true, isspicy: false, category: 'Biryani', menu_img: '/Menu_Images/paneer-biryani.jpg', sold_out: false },
-  { id: 5, name: 'Veg Biryani', description: 'Garden-fresh vegetables including carrots, beans, peas, and cauliflower cooked with aromatic basmati rice seasoned with bay leaves, cinnamon, and cloves. Topped with fried onions and fresh herbs for a wholesome meal.', price: '9.99', isvegetarian: true, isspicy: false, category: 'Biryani', menu_img: '/Menu_Images/veg-biryani.jpg', sold_out: false },
-  // BREAKFAST
-  { id: 7, name: 'Plain Dosa', description: 'Classic crispy South Indian crepe made from fermented rice and lentil batter. Served with coconut chutney, tomato chutney, and sambar. Light and healthy.', price: '5.99', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/dosa.jpg', sold_out: false },
-  { id: 8, name: 'Masala Dosa', description: 'Crispy dosa filled with spiced potato masala seasoned with mustard seeds, curry leaves, and turmeric. Served with coconut chutney and sambar.', price: '6.99', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/masala-dosa.jpg', sold_out: false },
-  { id: 9, name: 'Mysore Masala Dosa', description: 'Spicy dosa with fiery red chutney spread inside and potato masala filling. Cooked to crispy perfection and served with cooling coconut chutney.', price: '7.49', isvegetarian: true, isspicy: true, category: 'Breakfast', menu_img: '/Menu_Images/mysore-masala-dosa.jpeg', sold_out: false },
-  { id: 10, name: 'Cheese Dosa', description: 'Crispy dosa with melted cheese inside, creating gooey, irresistible cheese pulls. Perfect for cheese lovers. Served with ketchup and chutneys.', price: '7.99', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/cheese-dosa.jpg', sold_out: false },
-  { id: 11, name: 'Egg Dosa', description: 'Dosa topped with seasoned beaten eggs cooked into an omelet-like layer. Protein-packed and savory breakfast option.', price: '7.49', isvegetarian: false, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/egg-dosa.jpeg', sold_out: false },
-  { id: 12, name: 'Onion Dosa', description: 'Dosa with finely chopped onions caramelized into the crepe, enhanced with green chilies and curry leaves. Extra crispy edges with sweet onion flavor.', price: '6.49', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/oniondosa.webp', sold_out: false },
-  { id: 13, name: 'Paneer Dosa', description: 'Dosa stuffed with spiced paneer filling cooked with onions, tomatoes, and bell peppers. A fusion of North and South Indian flavors.', price: '7.99', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/paneer-dosa.jpg', sold_out: false },
-  { id: 14, name: 'Ghee Dosa', description: 'Dosa generously brushed with pure ghee (clarified butter) during cooking for rich, aromatic flavor and extra crispiness.', price: '6.99', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/gheedosa.webp', sold_out: false },
-  { id: 15, name: 'Karam Dosa', description: 'Fiery Andhra-style dosa with house-made gun powder (spicy lentil powder) spread inside and finished with ghee. Intensely flavorful and spicy.', price: '6.99', isvegetarian: true, isspicy: true, category: 'Breakfast', menu_img: '/Menu_Images/karam dosa.png', sold_out: false },
-  { id: 16, name: 'Idly', description: 'Soft, steamed rice cakes made from fermented batter. Light, fluffy, and easily digestible. Served with sambar and three types of chutney. (4 pieces)', price: '5.99', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/idly.jpg', sold_out: false },
-  { id: 17, name: 'Vada', description: 'Crispy lentil donuts with soft interior, made from urad dal mixed with onions, curry leaves, and spices. Served with coconut chutney and sambar. (3 pieces)', price: '5.99', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/vada.jpg', sold_out: false },
-  { id: 18, name: 'Idly Vada Combo', description: 'Perfect combination of 2 soft steamed idlies and 1 crispy vada. Served with sambar, coconut chutney, and tomato chutney.', price: '6.99', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/idly-vada.jpg', sold_out: false },
-  { id: 19, name: 'Sambhar Idly', description: 'Soft idlies immersed in hot sambhar (lentil vegetable stew). The idlies soak up the flavorful broth for a wholesome, warming dish.', price: '6.49', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/sambharidly.webp', sold_out: false },
-  { id: 20, name: 'Sambhar Vada', description: 'Crispy vadas dunked in hot sambhar, creating a delightful contrast. Enhanced with curry leaves and lemon for a comfort food breakfast.', price: '6.49', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/sambharvada.webp', sold_out: false },
-  { id: 21, name: 'Ghee Idly', description: 'Steamed idlies drizzled with pure aromatic ghee. Rich, nutty flavor makes this simple breakfast luxurious. Served with sambar and chutneys.', price: '6.99', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/gheeildy.webp', sold_out: false },
-  { id: 22, name: 'Karam Idly', description: 'Idlies tossed in house-made gun powder (spicy lentil mix) and finished with hot ghee. Andhra-style preparation with bold, addictive flavors.', price: '6.49', isvegetarian: true, isspicy: true, category: 'Breakfast', menu_img: '/Menu_Images/karamidly.webp', sold_out: false },
-  { id: 23, name: 'Aloo Poori', description: 'Fluffy deep-fried bread served with flavorful potato curry cooked in tomato-onion gravy. Perfect harmony of textures and flavors.', price: '7.99', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/aloo-poori.jpeg', sold_out: false },
-  { id: 24, name: 'Poori Chole', description: 'Golden pooris paired with spicy chickpea curry slow-cooked in tangy tomato gravy. Hearty and protein-packed Punjab favorite.', price: '7.99', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/poori-chole.jpg', sold_out: false },
-  { id: 25, name: 'Parotta', description: 'Flaky, multi-layered flatbread hand-made and cooked with ghee until crispy outside and soft inside. Kerala specialty served with curry. (2 pieces)', price: '6.99', isvegetarian: true, isspicy: false, category: 'Breakfast', menu_img: '/Menu_Images/parotta.jpg', sold_out: false },
+  // Hot coffee
+  { id: 'espresso', name: 'Espresso', description: 'A double shot of our house blend: chocolatey, nutty, low acidity.', price: 140, category: 'Hot coffee', diet: 'veg' },
+  { id: 'cappuccino', name: 'Cappuccino', description: 'Espresso with silky steamed milk and a thick layer of foam.', price: 190, category: 'Hot coffee', diet: 'veg' },
+  { id: 'flat-white', name: 'Flat White', description: 'Two ristretto shots, velvety micro-foam, served in a small cup.', price: 220, category: 'Hot coffee', diet: 'veg', photo: 'latteArt', signature: true, tag: 'Most loved' },
+  { id: 'cafe-latte', name: 'Café Latte', description: 'Mellow and milky, with latte art. Oat or almond milk +₹40.', price: 210, category: 'Hot coffee', diet: 'veg' },
+  { id: 'mocha', name: 'Mocha', description: 'Espresso, dark chocolate and steamed milk.', price: 240, category: 'Hot coffee', diet: 'veg' },
+  { id: 'pour-over', name: 'Single-origin Pour-over', description: 'Hand-brewed Chikmagalur beans, rotated every month.', price: 260, category: 'Hot coffee', diet: 'veg' },
 
-  // NON-VEG CURRY
-  { id: 26, name: 'Butter Chicken', description: 'Tender chicken pieces marinated and grilled, then simmered in a velvety tomato-cream sauce with butter and kasuri methi. Smooth, slightly sweet, and incredibly rich. Perfect with naan or rice.', price: '11.99', isvegetarian: false, isspicy: false, category: 'Non-Veg Curry', menu_img: '/Menu_Images/butter-chicken.jpg', sold_out: false },
-  { id: 27, name: 'Chicken Curry', description: 'Authentic home-style curry with bone-in chicken in flavorful gravy made from caramelized onions, tomatoes, and blend of spices. Slow-cooked until tender with thick, aromatic gravy.', price: '10.99', isvegetarian: false, isspicy: true, category: 'Non-Veg Curry', menu_img: '/Menu_Images/chicken-curry.jpg', sold_out: false },
-  { id: 28, name: 'Chicken Tikka Masala', description: 'Grilled chicken tikka pieces in a luxurious tomato-cream sauce. The chicken is marinated in tandoori spices and grilled for smoky flavor, then simmered with bell peppers and onions.', price: '12.49', isvegetarian: false, isspicy: true, category: 'Non-Veg Curry', menu_img: '/Menu_Images/chicken-tikka-masala.jpg', sold_out: false },
-  { id: 29, name: 'Mutton Curry', description: 'Slow-cooked mutton in rich gravy with onions, tomatoes, yogurt, and complex blend of spices. Cooked for hours until melt-in-your-mouth tender with hints of cinnamon and cardamom.', price: '13.99', isvegetarian: false, isspicy: true, category: 'Non-Veg Curry', menu_img: '/Menu_Images/mutton-curry.jpg', sold_out: false },
+  // Cold coffee
+  { id: 'cold-brew', name: 'Cold Brew', description: 'Steeped for 18 hours, served over ice. Smooth and naturally sweet.', price: 230, category: 'Cold coffee', diet: 'veg', photo: 'coldBrew', signature: true, tag: 'Summer favourite' },
+  { id: 'iced-latte', name: 'Iced Latte', description: 'Espresso over ice with cold milk. Add vanilla or hazelnut +₹30.', price: 230, category: 'Cold coffee', diet: 'veg' },
+  { id: 'classic-frappe', name: 'Classic Frappé', description: 'Blended coffee, milk and ice, topped with cream.', price: 260, category: 'Cold coffee', diet: 'veg' },
+  { id: 'affogato', name: 'Affogato', description: 'A scoop of vanilla gelato drowned in hot espresso.', price: 250, category: 'Cold coffee', diet: 'veg' },
 
-  // VEG CURRY
-  { id: 30, name: 'Paneer Butter Masala', description: 'Soft paneer cubes in luxuriously creamy tomato gravy made with cashews, cream, and butter. Enhanced with kasuri methi for velvety texture and mild, slightly sweet flavor.', price: '10.99', isvegetarian: true, isspicy: false, category: 'Veg Curry', menu_img: '/Menu_Images/paneer-butter-masala.jpg', sold_out: false },
-  { id: 31, name: 'Dal Tadka', description: 'Creamy yellow lentils elevated with a dramatic tadka of ghee, cumin, mustard seeds, curry leaves, and garlic. Wholesome and flavorful, garnished with fresh cilantro and lemon.', price: '8.99', isvegetarian: true, isspicy: false, category: 'Veg Curry', menu_img: '/Menu_Images/dal-tadka.jpg', sold_out: false },
-  { id: 32, name: 'Bhindi Masala', description: 'Fresh okra stir-fried until crispy, then cooked with onions, tomatoes, and aromatic spices including amchur (dried mango powder) for tangy flavor. No sliminess!', price: '9.99', isvegetarian: true, isspicy: false, category: 'Veg Curry', menu_img: '/Menu_Images/bhindi-masala.jpeg', sold_out: false },
+  // Tea & more
+  { id: 'masala-chai', name: 'Masala Chai', description: 'Assam tea brewed with ginger, cardamom and fresh milk.', price: 120, category: 'Tea & more', diet: 'veg' },
+  { id: 'matcha-latte', name: 'Matcha Latte', description: 'Ceremonial-grade matcha whisked with steamed milk.', price: 260, category: 'Tea & more', diet: 'veg' },
+  { id: 'hot-chocolate', name: 'Hot Chocolate', description: 'Thick Belgian chocolate with marshmallows.', price: 220, category: 'Tea & more', diet: 'veg' },
+  { id: 'iced-tea', name: 'Lemon Iced Tea', description: 'Black tea, fresh lemon and mint, lightly sweetened.', price: 170, category: 'Tea & more', diet: 'veg' },
 
-  // CHAAT
-  { id: 33, name: 'Pani Puri', description: 'Crispy hollow shells filled with spiced potatoes and chickpeas, then filled with tangy mint-cilantro water and sweet tamarind chutney. Each bite explodes with sweet, tangy, spicy flavors.', price: '5.99', isvegetarian: true, isspicy: true, category: 'Chaat', menu_img: '/Menu_Images/pani-puri.jpg', sold_out: false },
-  { id: 34, name: 'Bhel Puri', description: 'Mumbai street food with puffed rice, sev, vegetables, and chutneys. An incredible medley of crunchy textures with sweet, tangy, and spicy flavors.', price: '5.99', isvegetarian: true, isspicy: false, category: 'Chaat', menu_img: '/Menu_Images/bhel-puri.jpg', sold_out: false },
-  { id: 35, name: 'Dahi Puri', description: 'Crispy puris filled with potatoes and chickpeas, topped with thick yogurt, tamarind and mint chutneys, and sev. Cool, creamy yogurt balanced with tangy-sweet flavors.', price: '6.49', isvegetarian: true, isspicy: false, category: 'Chaat', menu_img: '/Menu_Images/dahi-puri.jpg', sold_out: false },
-  { id: 36, name: 'Papdi Chaat', description: 'Crispy wheat crackers layered with potatoes, chickpeas, yogurt, chutneys, and sev. Perfect contrast of crispy and creamy with sweet, tangy, spicy flavors.', price: '6.49', isvegetarian: true, isspicy: false, category: 'Chaat', menu_img: '/Menu_Images/papdi-chaat.jpg', sold_out: false },
-  { id: 37, name: 'Samosa Chaat', description: 'Crushed samosas topped with chickpea curry, yogurt, chutneys, and sev. Combines the best of samosa and chaat with multiple textures and bold flavors.', price: '6.99', isvegetarian: true, isspicy: false, category: 'Chaat', menu_img: '/Menu_Images/samosa-chat.jpg', sold_out: false },
+  // All-day breakfast
+  { id: 'avocado-toast', name: 'Avocado Toast', description: 'Sourdough, smashed avocado, cherry tomatoes, feta and chilli flakes.', price: 320, category: 'All-day breakfast', diet: 'veg', photo: 'avocadoToast', signature: true },
+  { id: 'shakshuka', name: 'Shakshuka', description: 'Eggs poached in spiced tomato and pepper sauce, with toasted bread.', price: 340, category: 'All-day breakfast', diet: 'egg' },
+  { id: 'eggs-benedict', name: 'Eggs Benedict', description: 'Poached eggs, hollandaise and sautéed spinach on an English muffin.', price: 360, category: 'All-day breakfast', diet: 'egg' },
+  { id: 'pancakes', name: 'Buttermilk Pancakes', description: 'A fluffy stack with maple syrup, berries and whipped butter.', price: 290, category: 'All-day breakfast', diet: 'egg' },
+  { id: 'croissant', name: 'Butter Croissant', description: 'Baked in-house every morning. Flaky, buttery, warm.', price: 160, category: 'All-day breakfast', diet: 'veg', photo: 'croissant' },
 
-  // SNACKS
-  { id: 38, name: 'Aloo Samosa', description: 'Crispy pastry triangles filled with spiced potatoes, peas, and aromatic spices. Deep-fried until golden and flaky. Served with tamarind and mint chutney. (2 pieces)', price: '4.99', isvegetarian: true, isspicy: false, category: 'Snacks', menu_img: '/Menu_Images/aloo-samosa.jpeg', sold_out: false },
-  { id: 39, name: 'Chicken Samosa', description: 'Crispy pastry filled with spiced minced chicken cooked with ginger, garlic, and herbs. Juicy filling in golden pastry. Served with chutneys. (2 pieces)', price: '5.99', isvegetarian: false, isspicy: true, category: 'Snacks', menu_img: '/Menu_Images/chicken-samosa.jpg', sold_out: false },
-  { id: 40, name: 'Onion Samosa', description: 'Crispy samosas with caramelized onion filling seasoned with cumin and coriander. Sweet and savory combination in flaky pastry. (2 pieces)', price: '4.99', isvegetarian: true, isspicy: false, category: 'Snacks', menu_img: '/Menu_Images/onion-samosa.jpeg', sold_out: false },
-  { id: 41, name: 'Onion Pakoda', description: 'Crispy fritters made from sliced onions in spiced chickpea batter. Deep-fried until golden. Best enjoyed hot with chai and mint chutney.', price: '5.99', isvegetarian: true, isspicy: false, category: 'Snacks', menu_img: '/Menu_Images/onion-pakoda.jpeg', sold_out: false },
-  { id: 42, name: 'Chicken Pakoda', description: 'Marinated chicken pieces coated in spiced chickpea batter and deep-fried. Crunchy exterior with juicy chicken inside. Served with mint chutney.', price: '7.99', isvegetarian: false, isspicy: true, category: 'Snacks', menu_img: '/Menu_Images/chicken-pakoda.jpg', sold_out: false },
-  { id: 43, name: 'Paneer Pakoda', description: 'Paneer cubes stuffed with mint chutney, dipped in spiced batter, and deep-fried. Crunchy outside with soft, creamy paneer inside.', price: '6.99', isvegetarian: true, isspicy: false, category: 'Snacks', menu_img: '/Menu_Images/paneer pakoda.jpg', sold_out: false },
-  { id: 44, name: 'Palak Pakoda', description: 'Spinach fritters made with chickpea flour and spices, deep-fried until crispy. Light, nutritious, and flavorful. Served with chutney.', price: '5.99', isvegetarian: true, isspicy: false, category: 'Snacks', menu_img: '/Menu_Images/palak-pakoda.jpg', sold_out: false },
-  { id: 45, name: 'Mirchi Bajji', description: 'Mild banana peppers stuffed with spicy mixture, battered and deep-fried. Surprisingly mild with wonderful balance of heat and crunch.', price: '5.99', isvegetarian: true, isspicy: true, category: 'Snacks', menu_img: '/Menu_Images/mirchi-bajji.jpg', sold_out: false },
-  { id: 46, name: 'Mysore Bonda', description: 'Crispy lentil fritters with unique texture - crunchy outside, soft inside. Karnataka specialty made from urad dal batter. Served with coconut chutney.', price: '5.99', isvegetarian: true, isspicy: false, category: 'Snacks', menu_img: '/Menu_Images/mysore-bonda.jpg', sold_out: false },
-  { id: 47, name: 'Chicken Wings', description: 'Marinated chicken wings in Indian and international spices, deep-fried and tossed in spicy sauce. Garnished with sesame seeds and spring onions.', price: '8.99', isvegetarian: false, isspicy: true, category: 'Snacks', menu_img: '/Menu_Images/chicken-wings.jpg', sold_out: false },
-  { id: 48, name: 'Chicken Lollipop', description: 'Frenched chicken winglets marinated in spices and deep-fried, then coated in sticky spicy-sweet glaze. Stunning presentation, perfect for parties.', price: '8.99', isvegetarian: false, isspicy: true, category: 'Snacks', menu_img: '/Menu_Images/chicken-lollipop.jpeg', sold_out: false },
-  { id: 49, name: 'Chicken 65', description: 'Legendary South Indian appetizer with boneless chicken marinated in yogurt, spices, and curry leaves, deep-fried until crispy. Intensely flavored and addictive.', price: '9.99', isvegetarian: false, isspicy: true, category: 'Snacks', menu_img: '/Menu_Images/chicken-65-jpg.jpg', sold_out: false },
-  { id: 50, name: 'Gobi 65', description: 'Vegetarian version of Chicken 65 with cauliflower florets in spicy yogurt marinade, deep-fried until golden. Crispy coating with tender cauliflower inside.', price: '8.99', isvegetarian: true, isspicy: true, category: 'Snacks', menu_img: '/Menu_Images/gobi-65.jpg', sold_out: false },
+  // Sandwiches & bowls
+  { id: 'paneer-sandwich', name: 'Paneer Tikka Sandwich', description: 'Tandoori paneer, mint mayo and pickled onions on ciabatta.', price: 290, category: 'Sandwiches & bowls', diet: 'veg' },
+  { id: 'pesto-chicken', name: 'Chicken Pesto Sandwich', description: 'Grilled chicken, basil pesto, mozzarella and rocket on focaccia.', price: 330, category: 'Sandwiches & bowls', diet: 'nonveg' },
+  { id: 'buddha-bowl', name: 'Buddha Bowl', description: 'Quinoa, roasted veggies, chickpeas, greens and tahini dressing.', price: 340, category: 'Sandwiches & bowls', diet: 'veg' },
+  { id: 'chicken-bowl', name: 'Grilled Chicken Bowl', description: 'Herbed chicken, brown rice, charred corn, salsa and greens.', price: 380, category: 'Sandwiches & bowls', diet: 'nonveg' },
 
-  // CHINESE NON-VEG
-  { id: 51, name: 'Chicken Manchurian', description: 'Crispy chicken pieces in tangy sweet-and-spicy sauce with soy, vinegar, garlic, and ginger. Perfect balance of savory, sweet, and spicy. Garnished with spring onions.', price: '10.99', isvegetarian: false, isspicy: true, category: 'Chinese Non-Veg', menu_img: '/Menu_Images/chicken-manchurian.jpg', sold_out: false },
-  { id: 52, name: 'Chicken Fried Rice', description: 'Wok-fried rice with chicken, vegetables, and scrambled eggs. Seasoned with soy sauce and sesame oil, tossed over high heat for smoky wok flavor.', price: '10.99', isvegetarian: false, isspicy: false, category: 'Chinese Non-Veg', menu_img: '/Menu_Images/chicken-fried-rice.jpg', sold_out: false },
-  { id: 53, name: 'Chilli Chicken', description: 'Crispy chicken stir-fried with bell peppers, onions, and green chilies in spicy tangy sauce. Perfect balance of crispy texture and bold flavors.', price: '11.99', isvegetarian: false, isspicy: true, category: 'Chinese Non-Veg', menu_img: '/Menu_Images/chilli-chiken.jpg', sold_out: false },
-  { id: 54, name: 'Schezwan Chicken Noodles', description: 'Hakka noodles with chicken and vegetables in fiery Schezwan sauce. Spicy, garlicky noodles with heat that builds with each bite.', price: '11.99', isvegetarian: false, isspicy: true, category: 'Chinese Non-Veg', menu_img: '/Menu_Images/schezwan-chicken-noodles.jpg', sold_out: false },
-  { id: 55, name: 'Egg Fried Rice', description: 'Fluffy fried rice with scrambled eggs and vegetables, seasoned with soy sauce. Cooked in wok for smoky flavor. Protein-rich and satisfying.', price: '9.99', isvegetarian: false, isspicy: false, category: 'Chinese Non-Veg', menu_img: '/Menu_Images/egg fried rice.webp', sold_out: false },
-  { id: 56, name: 'Schezwan Egg Noodles', description: 'Spicy Hakka noodles with scrambled eggs and vegetables in bold Schezwan sauce. Fiery, garlicky sauce coats every strand.', price: '10.99', isvegetarian: false, isspicy: true, category: 'Chinese Non-Veg', menu_img: '/Menu_Images/schezwan-egg.jpg', sold_out: false },
+  // Pizza & pasta
+  { id: 'margherita', name: 'Margherita Pizza', description: 'Wood-fired, San Marzano tomato, fresh mozzarella and basil.', price: 380, category: 'Pizza & pasta', diet: 'veg', photo: 'pizza', signature: true },
+  { id: 'farmhouse', name: 'Farmhouse Pizza', description: 'Peppers, mushrooms, olives, onions and sweet corn.', price: 420, category: 'Pizza & pasta', diet: 'veg' },
+  { id: 'arrabbiata', name: 'Penne Arrabbiata', description: 'Spicy tomato and garlic sauce with parmesan.', price: 340, category: 'Pizza & pasta', diet: 'veg', photo: 'pasta' },
+  { id: 'alfredo', name: 'Chicken Alfredo', description: 'Fettuccine in a creamy parmesan sauce with grilled chicken.', price: 410, category: 'Pizza & pasta', diet: 'nonveg' },
 
-  // CHINESE VEG
-  { id: 57, name: 'Baby Corn Manchurian', description: 'Crispy baby corn in tangy sweet-and-spicy Indo-Chinese sauce. Garnished with spring onions and sesame seeds.', price: '9.99', isvegetarian: true, isspicy: false, category: 'Chinese Veg', menu_img: '/Menu_Images/babycorn-manchurian.jpg', sold_out: false },
-  { id: 58, name: 'Paneer Manchurian', description: 'Crispy paneer cubes in vibrant sweet, tangy, spicy sauce with bell peppers and onions. Vegetarian alternative to Chicken Manchurian.', price: '10.99', isvegetarian: true, isspicy: true, category: 'Chinese Veg', menu_img: '/Menu_Images/paneer-manchurian.jpg', sold_out: false },
-  { id: 59, name: 'Chilli Paneer', description: 'Pan-fried paneer stir-fried with bell peppers, onions, and green chilies in spicy sauce. Golden crust with crunchy vegetables.', price: '10.99', isvegetarian: true, isspicy: true, category: 'Chinese Veg', menu_img: '/Menu_Images/chilli-paneer.jpg', sold_out: false },
-  { id: 60, name: 'Veg Fried Rice', description: 'Wok-fried rice with colorful vegetables, seasoned with soy sauce and white pepper. Each grain separate and perfectly flavored.', price: '8.99', isvegetarian: true, isspicy: false, category: 'Chinese Veg', menu_img: '/Menu_Images/veg-fried-rice.jpg', sold_out: false },
-  { id: 61, name: 'Schezwan Veg Noodles', description: 'Hakka noodles with vegetables in fiery Schezwan sauce. Spicy, vibrant dish perfect for spice enthusiasts.', price: '9.99', isvegetarian: true, isspicy: true, category: 'Chinese Veg', menu_img: '/Menu_Images/schezwan-veg-noodles.jpg', sold_out: false },
-
-  // INDIAN BREADS
-  { id: 62, name: 'Roti', description: 'Soft whole wheat flatbread cooked on hot griddle. Perfect accompaniment to any curry or dal. Healthy and light. (2 pieces)', price: '2.99', isvegetarian: true, isspicy: false, category: 'Indian Breads', menu_img: '/Menu_Images/roti.jpg', sold_out: false },
-  { id: 63, name: 'Sambhar', description: 'Flavorful South Indian lentil and vegetable stew with tamarind and special spice blend. Tangy, aromatic, and wholesome.', price: '4.99', isvegetarian: true, isspicy: false, category: 'Indian Breads', menu_img: '/Menu_Images/sambhar.jpg', sold_out: false },
-
-  // DRINKS
-  { id: 64, name: 'Mango Lassi', description: 'Refreshing blend of ripe mangoes, thick yogurt, and cardamom. Smooth, fruity, and perfectly balanced. Great for cooling down after spicy food.', price: '3.99', isvegetarian: true, isspicy: false, category: 'Drinks', menu_img: '/Menu_Images/mango-lassi.jpg', sold_out: false },
-  { id: 65, name: 'Sweet Lassi', description: 'Traditional yogurt drink with sugar, rose water, and cardamom. Smooth, creamy, and aids digestion. Garnished with crushed pistachios.', price: '2.99', isvegetarian: true, isspicy: false, category: 'Drinks', menu_img: '/Menu_Images/lassi.jpg', sold_out: false },
-  { id: 66, name: 'Masala Tea', description: 'Authentic Indian chai with black tea, cardamom, cinnamon, ginger, and cloves simmered with milk. Aromatic and comforting.', price: '1.99', isvegetarian: true, isspicy: false, category: 'Drinks', menu_img: '/Menu_Images/tea.webp', sold_out: false },
-  { id: 67, name: 'Coca Cola', description: 'Classic refreshing Coca-Cola, perfectly chilled. Pairs well with spicy Indian food.', price: '1.99', isvegetarian: true, isspicy: false, category: 'Drinks', menu_img: '/Menu_Images/coca-cola.jpg', sold_out: false },
-  { id: 68, name: 'Sprite', description: 'Crisp lemon-lime soft drink. Clean, citrusy taste provides refreshing contrast to rich, spicy foods.', price: '1.99', isvegetarian: true, isspicy: false, category: 'Drinks', menu_img: '/Menu_Images/sprite.webp', sold_out: false },
-  { id: 69, name: 'Thums Up', description: 'India\'s iconic cola with bold fizz and unique taste. Intense carbonation makes it the perfect companion to street food.', price: '1.99', isvegetarian: true, isspicy: false, category: 'Drinks', menu_img: '/Menu_Images/thums-up.jpeg', sold_out: false },
-  { id: 70, name: 'Limca', description: 'Refreshing Indian lemon drink with distinctive cloudy appearance and zesty taste. Perfect balance of citrus and sweetness.', price: '1.99', isvegetarian: true, isspicy: false, category: 'Drinks', menu_img: '/Menu_Images/limca.jpg', sold_out: false },
-  { id: 71, name: 'Frooti', description: 'India\'s beloved mango drink made from real mango pulp. Authentic mango taste with no artificial colors. Tastes like summer!', price: '1.99', isvegetarian: true, isspicy: false, category: 'Drinks', menu_img: '/Menu_Images/frooti.jpg', sold_out: false },
-
-  // SWEETS
-  { id: 72, name: 'Gulab Jamun', description: 'Soft milk dumplings deep-fried and soaked in rose-flavored sugar syrup with cardamom and saffron. Melt-in-your-mouth sweet and aromatic. (2 pieces)', price: '3.99', isvegetarian: true, isspicy: false, category: 'Sweets', menu_img: '/Menu_Images/gulab-jamun.jpg', sold_out: false },
-  { id: 73, name: 'Rasmalai', description: 'Soft cottage cheese patties soaked in thick, sweetened milk flavored with cardamom and saffron. Luxurious with velvety texture. Garnished with pistachios. (2 pieces)', price: '4.99', isvegetarian: true, isspicy: false, category: 'Sweets', menu_img: '/Menu_Images/rasmalai.webp', sold_out: false },
-  { id: 74, name: 'Double Ka Meetha', description: 'Hyderabadi bread pudding with fried bread soaked in saffron milk, baked until caramelized. Garnished with toasted nuts and rabri.', price: '4.99', isvegetarian: true, isspicy: false, category: 'Sweets', menu_img: '/Menu_Images/double-ka-meetha.jpg', sold_out: false },
-  { id: 75, name: 'Sheer Khurma', description: 'Traditional vermicelli pudding cooked in sweetened milk with dates, raisins, and nuts. Flavored with cardamom and saffron. Festive favorite.', price: '4.99', isvegetarian: true, isspicy: false, category: 'Sweets', menu_img: '/Menu_Images/sheer-khurma.jpg', sold_out: false },
+  // Desserts
+  { id: 'tiramisu', name: 'Tiramisu', description: 'Espresso-soaked sponge, mascarpone cream and cocoa.', price: 280, category: 'Desserts', diet: 'egg', photo: 'dessert' },
+  { id: 'cheesecake', name: 'Basque Cheesecake', description: 'Burnt top, creamy centre. One slice is never enough.', price: 300, category: 'Desserts', diet: 'egg' },
+  { id: 'brownie', name: 'Brownie & Ice Cream', description: 'Warm fudgy brownie with a scoop of vanilla.', price: 240, category: 'Desserts', diet: 'egg' },
 ];
 
+export const menuById = new Map(menuItems.map((m) => [m.id, m]));

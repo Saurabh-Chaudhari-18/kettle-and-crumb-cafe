@@ -1,169 +1,79 @@
 'use client';
-import { useState, useEffect } from 'react';
+
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
-import { siteConfig } from '@/config/site';
+import { usePathname } from 'next/navigation';
+import { Menu as MenuIcon, ShoppingBag, X } from 'lucide-react';
+import { siteConfig, currency } from '@/config/site';
+import { useCart } from '@/lib/cart';
+import { cn } from '@/lib/utils';
 
-const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const LINKS = [
+  { href: '/menu', label: 'Menu' },
+  { href: '/book', label: 'Book a table' },
+  { href: '/#visit', label: 'Visit us' },
+];
+
+export default function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
+  const { count, total, setOpen } = useCart();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Check if we're on home or about page
-  const isHomeOrAbout = pathname === '/' || pathname === '/about';
+  useEffect(() => setMobileOpen(false), [pathname]);
 
-  // Handle scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  return (
+    <header className="no-print sticky top-0 z-50 border-b border-cafe-espresso/10 bg-cafe-crema/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <Link href="/" className="font-display text-xl font-semibold tracking-tight text-cafe-espresso sm:text-2xl">
+          {siteConfig.businessName}
+        </Link>
 
-  // Handle navigation and scroll
-  const handleNavClick = (path: string) => {
-    setIsMobileMenuOpen(false);
-    if (pathname === path) {
-      // If we're already on the page, scroll to top immediately
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    } else {
-      // If we're navigating to a different page, navigate first
-      router.push(path);
-      // The useScrollToTopOnNavClick hook will handle scrolling to top
-    }
-  };
-
-  // Close mobile menu when route changes
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
-
-  // Removed payment page check since we no longer have payment pages
-  const useDarkText = isScrolled;
-  
-  return <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${useDarkText ? 'bg-white/90 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'}`}>
-      <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        {/* Left Nav */}
-        <nav className="hidden md:flex items-center space-x-8 flex-1 justify-start">
-          <Link 
-            href="/menu" 
-            className={`font-display font-semibold uppercase tracking-wider text-md px-2 py-1 rounded transition-colors duration-300 ${false ? 'text-your-black hover:text-your-orange' : useDarkText ? 'text-gray-900 hover:text-your-orange' : 'text-white hover:text-your-orange'} ${false ? '!text-your-black !hover:text-your-orange' : ''}`}
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('/menu');
-            }}
-          >
-            Menu
-          </Link>
-          <Link 
-            href="/catering" 
-            className={`font-display font-semibold uppercase tracking-wider text-md px-2 py-1 rounded transition-colors duration-300 ${false ? 'text-your-black hover:text-your-orange' : useDarkText ? 'text-gray-900 hover:text-your-orange' : 'text-white hover:text-your-orange'} ${false ? '!text-your-black !hover:text-your-orange' : ''}`}
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('/catering');
-            }}
-          >
-            Catering
-          </Link>
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={cn(
+                'text-sm font-medium text-cafe-espresso/80 transition hover:text-cafe-espresso',
+                pathname === l.href && 'text-cafe-espresso underline decoration-cafe-caramel decoration-2 underline-offset-8',
+              )}
+            >
+              {l.label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Centered Logo/Title */}
-        <div className="flex-1 flex justify-center">
-          <Link 
-            href="/" 
-            className="flex items-center"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('/');
-            }}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="inline-flex items-center gap-2 rounded-full bg-cafe-espresso px-4 py-2 text-sm font-semibold text-cafe-crema transition hover:bg-cafe-roast"
+            aria-label={count ? `Your order: ${count} items, ${currency(total)}` : 'Your order is empty'}
           >
-            <span className="font-samarkan text-4xl text-your-orange">{siteConfig.brandWordPrimary}</span>
-            <span className={`font-display text-2xl font-bold ml-2 tracking-wide transition-colors duration-300 ${false ? 'text-your-black' : useDarkText ? 'text-gray-900' : 'text-white'} ${false ? '!text-your-black' : ''}`}>{siteConfig.brandWordSecondary}</span>
-          </Link>
-        </div>
-
-        {/* Right Nav */}
-        <nav className="hidden md:flex items-center space-x-8 flex-1 justify-end">
-          <Link 
-            href="/about" 
-            className={`font-display font-semibold uppercase tracking-wider text-md px-2 py-1 rounded transition-colors duration-300 ${false ? 'text-your-black hover:text-your-orange' : useDarkText ? 'text-gray-900 hover:text-your-orange' : 'text-white hover:text-your-orange'} ${false ? '!text-your-black !hover:text-your-orange' : ''}`}
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('/about');
-            }}
+            <ShoppingBag className="h-4 w-4" aria-hidden />
+            <span className="tabular-nums">{count ? `${count} · ${currency(total)}` : 'Order'}</span>
+          </button>
+          <button
+            type="button"
+            className="rounded-full p-2 text-cafe-espresso md:hidden"
+            onClick={() => setMobileOpen((o) => !o)}
+            aria-expanded={mobileOpen}
+            aria-label="Toggle navigation"
           >
-            About Us
-          </Link>
-        </nav>
-
-        {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center">
-          <button 
-            className={`transition-colors duration-300 ${false ? 'text-your-black hover:text-your-orange' : useDarkText ? 'text-gray-900 hover:text-your-orange' : 'text-white hover:text-your-orange'} ${false ? '!text-your-black !hover:text-your-orange' : ''}`} 
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileOpen ? <X className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation - Updated Order */}
-      {isMobileMenuOpen && <div className="md:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-md shadow-md animate-fade-in">
-          <nav className="container mx-auto px-4 py-6 flex flex-col space-y-4">
-            <Link 
-              href="/" 
-              className="px-4 py-2 hover:bg-your-orange/10 rounded-md transition-colors text-your-black hover:text-your-orange"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('/');
-              }}
-            >
-              Home
+      {mobileOpen && (
+        <nav className="border-t border-cafe-espresso/10 bg-cafe-crema px-4 pb-4 md:hidden" aria-label="Mobile">
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="block rounded-lg px-3 py-3 font-medium text-cafe-espresso hover:bg-cafe-latte/60">
+              {l.label}
             </Link>
-            <Link 
-              href="/menu" 
-              className="px-4 py-2 hover:bg-your-orange/10 rounded-md transition-colors text-your-black hover:text-your-orange"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('/menu');
-              }}
-            >
-              Menu
-            </Link>
-            <Link 
-              href="/catering" 
-              className="px-4 py-2 hover:bg-your-orange/10 rounded-md transition-colors text-your-black hover:text-your-orange"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('/catering');
-              }}
-            >
-              Catering
-            </Link>
-            <Link 
-              href="/about" 
-              className="px-4 py-2 hover:bg-your-orange/10 rounded-md transition-colors text-your-black hover:text-your-orange"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('/about');
-              }}
-            >
-              About Us
-            </Link>
-          </nav>
-        </div>}
-    </header>;
-};
-
-export default Navbar;
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}

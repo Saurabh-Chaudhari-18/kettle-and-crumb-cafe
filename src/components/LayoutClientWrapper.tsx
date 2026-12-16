@@ -1,24 +1,16 @@
 'use client';
 
 import React from 'react';
-import { Analytics as VercelAnalytics } from '@vercel/analytics/react';
-import Analytics from '@/components/Analytics';
+import { CartProvider } from '@/lib/cart';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PageTransitionWrapper from '@/components/PageTransitionWrapper';
-import OrderNowButton from '@/components/OrderNowButton';
+import CartDrawer from '@/components/CartDrawer';
 
 export default function LayoutClientWrapper({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <VercelAnalytics />
-      <Analytics />
+    <CartProvider>
       <Navbar />
-      <PageTransitionWrapper>
-        {children}
-      </PageTransitionWrapper>
-      <Footer />
-      <OrderNowButton />
-    </>
+      {children}
+      <CartDrawer />
+    </CartProvider>
   );
-} 
+}

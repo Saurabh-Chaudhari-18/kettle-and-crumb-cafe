@@ -1,25 +1,13 @@
-import { MetadataRoute } from 'next';
-import { SITE_URL } from '@/config/site';
+import type { MetadataRoute } from 'next';
+import { SITE_URL, siteConfig } from '@/config/site';
 
 export const dynamic = 'force-static';
 
-const host = SITE_URL;
-
-/** Broad allow-list so search engines and AI crawlers can index and cite the site. */
 export default function robots(): MetadataRoute.Robots {
+  // The demo café isn't a real business, so it asks search engines to stay away.
+  if (siteConfig.isDemo) return { rules: [{ userAgent: '*', disallow: '/' }] };
   return {
-    rules: [
-      { userAgent: '*', allow: '/' },
-      { userAgent: 'GPTBot', allow: '/' },
-      { userAgent: 'Google-Extended', allow: '/' },
-      { userAgent: 'CCBot', allow: '/' },
-      { userAgent: 'anthropic-ai', allow: '/' },
-      { userAgent: 'Claude-Web', allow: '/' },
-      { userAgent: 'ClaudeBot', allow: '/' },
-      { userAgent: 'PerplexityBot', allow: '/' },
-      { userAgent: 'Applebot-Extended', allow: '/' },
-    ],
-    sitemap: `${host}/sitemap.xml`,
-    host,
+    rules: [{ userAgent: '*', allow: '/', disallow: '/qr' }],
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

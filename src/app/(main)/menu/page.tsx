@@ -1,46 +1,24 @@
-import { Suspense } from 'react';
-import { Metadata } from 'next';
-import { SITE_URL, siteConfig } from '@/config/site';
-import MenuHeader from '@/components/menu/MenuHeader';
-import MenuCategories from '@/components/menu/MenuCategories';
-import MenuNotes from '@/components/menu/MenuNotes';
+import type { Metadata } from 'next';
 import MenuClient from './MenuClient';
-import { LoadingSpinner } from '@/components/ui/loading-spinner';
+import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: `Menu - ${siteConfig.businessName}`,
-  description: `Explore the full menu at ${siteConfig.businessName}. ${siteConfig.description}`,
-  keywords: [...siteConfig.keywords, 'menu', 'order online'],
-  openGraph: {
-    title: `Menu | ${siteConfig.businessName}`,
-    description: siteConfig.description,
-    images: [
-      {
-        url: `${SITE_URL}/Food/foodtable.webp`,
-        width: 1200,
-        height: 630,
-        alt: `Menu - ${siteConfig.businessName}`,
-      },
-    ],
-  },
-  alternates: {
-    canonical: '/menu',
-  },
+  title: 'Menu',
+  description: `Coffee, all-day breakfast, sandwiches, pizza and desserts at ${siteConfig.businessName}. Order from your table on WhatsApp.`,
+  alternates: { canonical: '/menu' },
 };
 
 export default function MenuPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-red-50">
-      <MenuHeader />
-      <MenuCategories />
-      
-      <div className="container mx-auto px-4 py-8">
-        <Suspense fallback={<LoadingSpinner />}>
-          <MenuClient />
-        </Suspense>
-      </div>
-      
-      <MenuNotes />
-    </div>
+    <>
+      <header className="mx-auto max-w-6xl px-4 pb-6 pt-14 sm:px-6">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cafe-caramel">Menu</p>
+        <h1 className="mt-2 font-display text-5xl font-semibold sm:text-6xl">Eat, drink, stay a while.</h1>
+        <p className="mt-4 max-w-xl text-lg text-cafe-espresso/70">
+          Add what you like and send the order on WhatsApp. We’ll bring it to your table.
+        </p>
+      </header>
+      <MenuClient />
+    </>
   );
-} 
+}

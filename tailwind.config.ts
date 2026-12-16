@@ -53,12 +53,13 @@ export default {
     				DEFAULT: 'hsl(var(--card))',
     				foreground: 'hsl(var(--card-foreground))'
     			},
-    			your: {
-    				black: '#111111',
-    				orange: '#FF6B35',
-    				cream: '#FFF8F0',
-    				gray: '#2F2F2F',
-    				'light-orange': '#FFB085'
+    			cafe: {
+    				espresso: '#2B1D16',
+    				roast: '#4A3326',
+    				crema: '#F6EFE6',
+    				latte: '#E8DCCB',
+    				caramel: '#C5803E',
+    				sage: '#5F7A61'
     			},
     			chart: {
     				'1': 'hsl(var(--chart-1))',
@@ -75,12 +76,8 @@ export default {
     			half: '50%'
     		},
     		fontFamily: {
-    			sans: ['var(--font-sans)', 'sans-serif'],
-    			serif: ['serif'],
-    			display: ['var(--font-display)', 'cursive'],
-    			samarkan: ['var(--font-samarkan)', 'cursive'],
-    			merriweather: ['var(--font-merriweather)', 'serif'],
-    			mono: ['var(--font-geist-mono)'],
+    			sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+    			display: ['var(--font-display)', 'Georgia', 'serif'],
     		},
     		keyframes: {
     			'accordion-down': {

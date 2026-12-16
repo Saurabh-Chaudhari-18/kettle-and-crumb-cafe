@@ -1,13 +1,16 @@
-import { Inter, Merriweather } from 'next/font/google';
+import localFont from 'next/font/local';
 
-export const inter = Inter({
-  subsets: ['latin'],
+// Bundled with the app (SIL Open Font Licence), so builds never depend on Google Fonts.
+export const inter = localFont({
+  src: '../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
   variable: '--font-sans',
+  weight: '100 900',
+  display: 'swap',
 });
 
-export const merriweather = Merriweather({
-  weight: ['300', '400', '700', '900'],
-  subsets: ['latin'],
-  variable: '--font-merriweather',
+export const fraunces = localFont({
+  src: '../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2',
+  variable: '--font-display',
+  weight: '100 900',
   display: 'swap',
-}); 
+});
